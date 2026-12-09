@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The diagonal x = y is permitted in the law, and the law imposes no additional idempotence condition. For Q empty or singleton the rack equations hold automatically.",
+      "clause": "rack",
+      "conclusion": "The two conjuncts characterize the paper's rack hypothesis, which is used as an antecedent of the equal-cardinality assertion.",
+      "definitions": "Page 13 of arXiv:2504.09368v1 defines the right translation by R_y(x) = x * y and defines a rack as a right quasigroup with right self-distributivity.",
+      "dependencies": "The correspondence uses the definitions of right translation, right quasigroup and rack on printed page 13. Right division is recovered uniquely using the inverse bijections.",
+      "hypotheses": "Function.Bijective gives exactly the two-sided invertibility of each right translation. The second conjunct is the right self-distributive law with the same right arguments as in the paper.",
+      "nonvacuity": "On two points let x * y be the other point from x for every y. Each translation is the same transposition, and both sides of the law apply that transposition twice.",
+      "quantifiers": "The binary operation is arbitrary. Bijectivity is required for every right argument y, and the identity is required for every triple x, y, z in Q.",
+      "scope_and_credit": "Kauffman, Mukherjee and Vojtěchovský ask about racks in Problem 5.22, including nonidempotent racks. Idempotence is an extra quandle axiom on page 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word fixes its starting point, including when an inverse of an order-one translation is replaced. An empty carrier adds no unequal-cardinality case.",
+      "clause": "connectedness",
+      "conclusion": "Replace each inverse letter of a group word by the corresponding nonnegative power to obtain a Lean witness. Any Lean word also gives an element of the same generated group.",
+      "definitions": "Printed page 17 defines connectedness as transitivity of the right multiplication group from page 13. The fold applies R_a for the successive letters a of the word.",
+      "dependencies": "The equivalence uses finiteness and the bijectivity clause of the rack hypothesis. The argument does not assume any particular action size or faithful indexing of translations.",
+      "hypotheses": "In the finite rack context every R_a is a permutation of a finite set. If its order is m, R_a inverse equals R_a to the power m−1.",
+      "nonvacuity": "The two-point transposition rack is connected. In the certified 105-point counterexample, positive words via the base element connect any ordered pair.",
+      "quantifiers": "For every ordered pair x, y of points, Lean requires some finite sequence of right translations sending x to y. The sequence can depend on both endpoints.",
+      "scope_and_credit": "The original transitivity condition is the one used in §5.2 and Problem 5.22. The word formulation is an equivalent encoding on finite racks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal elements satisfy the commute condition by reflexivity. Distinct elements with equal right translations also satisfy it, and the empty set and all singletons are R-cliques.",
+      "clause": "r-clique",
+      "conclusion": "Pointwise equality of the two compositions is equivalent to permutation equality by extensionality. Lean directly tests this equality through mul and uses it for each pair in C.",
+      "definitions": "Section 5.3, printed pages 17–18, defines R-commutation by [R_a,R_b] = 1 and defines an R-clique as a subset whose members R-commute pairwise.",
+      "dependencies": "The test uses the right translations on all of Q from page 13 and the commutator criterion in §5.3. Finset represents an arbitrary subset because Q is finite.",
+      "hypotheses": "For a and b in C, their translations are invertible on Q by the rack hypothesis, so their commutator is the identity exactly when the two compositions agree.",
+      "nonvacuity": "The distinct nonidentity translations of the additive group of three-bit vectors give seven pairwise commuting involutions and form an R-clique in the certified conjugation rack.",
+      "quantifiers": "Lean quantifies over every pair a, b from the same finite subset and every x of the ambient Q on which their translations are evaluated.",
+      "scope_and_credit": "The paper defines the clique on the rack elements. Its separately stated distinctness property for right translations in Proposition 5.20 is not a condition of Problem 5.22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choice D = C is allowed and satisfies the consequent. On a nonempty carrier the empty clique extends to a singleton, and on an empty carrier it is the sole maximal clique.",
+      "clause": "inclusion-maximality",
+      "conclusion": "The consequent D = C forbids every proper clique extension, giving exactly the maximal R-cliques referred to in the original question.",
+      "definitions": "The first conjunct requires C to be an R-clique. The second forces equality with every R-clique containing C, the inclusion condition used in §5.4 and Proposition 5.15 on page 19.",
+      "dependencies": "The correspondence uses §5.3 for the clique property and §5.4 for maximality. The subrack and Cayley-kernel properties in Proposition 5.15 follow from maximality.",
+      "hypotheses": "A proposed extension D must be a clique for the ambient right translations and contain all of C. The candidate C must already satisfy the pairwise condition.",
+      "nonvacuity": "Every singleton extends to an inclusion-maximal clique on a finite nonempty carrier by choosing an extending clique of maximal cardinality among those that contain it.",
+      "quantifiers": "For each selected C, the second conjunct ranges over every D in Finset Q with the clique property and C contained in D.",
+      "scope_and_credit": "The examples in §5.4 illustrate inclusion-maximality, including different sizes in Example 5.16. Its disconnected quandle falls outside Problem 5.22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair can be repeated, can intersect, and can equal the full carrier when appropriate. Empty or singleton carriers have only one maximal clique and satisfy the conclusion automatically.",
+      "clause": "equal-cardinality",
+      "conclusion": "The question's affirmative reading is the equality C.card = D.card for all such pairs. The pinned result22 negates this very proposition using cliques of cardinality seven and nine.",
+      "definitions": "Fintype supplies finiteness, DecidableEq is available on every finite carrier, and C.card and D.card count the rack elements of the two subsets.",
+      "dependencies": "The statement relies on the paper's definitions on pages 13 and 17–19 and its question on page 21. The Lean target imports Mathlib.Data.Fintype.Card and is definitionally equal to the pinned claim22.",
+      "hypotheses": "The proposition assumes the rack law and connectedness for the carrier and inclusion-maximality for each of the two R-cliques. These are the assumptions of Problem 5.22 on printed page 21.",
+      "nonvacuity": "A singleton rack and connected transposition racks satisfy the hypotheses. TrureTuring's 105-point rack satisfies the hypotheses and gives two unequal maximal clique cardinalities.",
+      "quantifiers": "Lean ranges over every finite carrier, its binary operation and any ordered pair of maximal R-cliques in that same carrier. Every finite carrier can be relabelled as Fin n.",
+      "scope_and_credit": "Kauffman, Mukherjee and Vojtěchovský pose the question in arXiv:2504.09368v1. TrureTuring supplies the later full refutation. Partition, divisibility and density are separate assertions in Problems 5.23–5.25.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54263d93322ed1e4271ae26bb6ff9971e5c87fc09e870655065bcc6d1fa4bc8a",
+  "repository": "lean4human/L4H-20261209-064803-3BAC-KauffmanMukherjeeVojtechovskyMaximalRCliqueEqualSize",
+  "reviewer_operation": "site-review-l9oZwqIM9dSxoFcPWtUw8kcwk-EPnPLblkhDlgo4twE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question on printed page 21 is the universal equal-cardinality assertion for inclusion-maximal R-cliques of a single finite connected rack. Every finite rack can be transported to Fin n, its subsets are represented by finsets, and every inverse of a right translation is a nonnegative power by finiteness. The rack, connectedness, R-clique and maximality clauses therefore match the definitions used on pages 13 and 17–19. Lean concludes equality of the cardinalities of the two subsets. The source credits the preprint authors for the question, and the later TrureTuring theorem separately provides a complete negative answer.",
+  "source_digest": "a29e6c6ec216b928dfd7dc0b29a72b4e0b55ed8886245cb2374cc14cbaebd779",
+  "target_id": "proposition"
+}

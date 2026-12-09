@@ -24,6 +24,30 @@
           "value": "该问题考察右乘群在底集上的传递性，能否迫使所有由右平移两两交换的元素构成的极大子集具有相同的基数。"
         }
       },
+      "review": {
+        "boundary_cases": "On an empty or singleton carrier there is a unique maximal clique. If the empty carrier convention in transitivity is excluded, adjoining it to this universal assertion has no effect. Equal clique members satisfy commutation reflexively.",
+        "correspondence": {
+          "conclusion": "The positive target says that these two sets C and D of rack elements have equal finite cardinality.",
+          "correspondence": "The English manuscript and both publication languages quantify over all finite connected racks. The Lean finset and word encodings capture all subsets and the generated group orbits.",
+          "definitions": "The rack axioms are from page 13, transitivity from page 17, R-commutation and cliques from pages 17–18, and inclusion-maximality from §5.4 on pages 18–19.",
+          "hypotheses": "For each finite rack Q with transitive right multiplication group, take any two R-cliques C and D that are maximal under inclusion among all subsets of Q.",
+          "reviewer": "site-review-l9oZwqIM9dSxoFcPWtUw8kcwk-EPnPLblkhDlgo4twE",
+          "scope": "The review covers all of Problem 5.22 in v1. The partition, divisibility and size-threshold questions in Problems 5.23–5.25 have their own distinct conclusions.",
+          "source_statement": "Problem 5.22 in §5.5, printed page 21 of arXiv:2504.09368v1, asks “Do all maximal R-cliques in a finite connected rack have the same size?”"
+        },
+        "dependencies": "The relevant source is arXiv:2504.09368v1, pages 13, 17–19 and 21. The target imports Mathlib.Data.Fintype.Card. The full refutation instantiates the pinned TrureTuring theorem result22 at revision 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "All finite racks are represented by a finite small type equipped with an arbitrary binary operation and the two rack axioms. Any finite carrier of any universe can be transported to Fin n, preserving connectedness, inclusions and cardinalities.",
+        "evidence": {
+          "audit_sha256": "56a0528b85e5c453f5773c7815730c18de62f771a419ec4bc16c059c0ff1cff7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54263d93322ed1e4271ae26bb6ff9971e5c87fc09e870655065bcc6d1fa4bc8a"
+        },
+        "nonvacuity": "A cyclic permutation of any positive finite size defines a connected rack by taking that permutation as each right translation. The pinned 105-element conjugation rack supplies a finite connected example with unequal-size maximal cliques.",
+        "preparer": "site-publication-1d4154e7b5a8615f14dab22e229015178144c939",
+        "reviewer": "site-review-l9oZwqIM9dSxoFcPWtUw8kcwk-EPnPLblkhDlgo4twE",
+        "source_sha256": "a29e6c6ec216b928dfd7dc0b29a72b4e0b55ed8886245cb2374cc14cbaebd779",
+        "target_digest": "574db8fdce083205b0f4b2df20365b64c070736b410b2005d80c65bea396277f"
+      },
       "source": {
         "authors": [
           "Louis H. Kauffman",
@@ -36,7 +60,7 @@
         "revision": "1d4154e7b5a8615f14dab22e229015178144c939",
         "sha256": "a29e6c6ec216b928dfd7dc0b29a72b4e0b55ed8886245cb2374cc14cbaebd779"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "574db8fdce083205b0f4b2df20365b64c070736b410b2005d80c65bea396277f"
     }
   }
