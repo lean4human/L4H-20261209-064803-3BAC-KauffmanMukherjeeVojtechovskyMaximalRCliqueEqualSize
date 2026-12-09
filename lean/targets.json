@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064803-3BAC-KauffmanMukherjeeVojtechovskyMaximalRCliqueEqualSize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In every finite connected rack $(Q,*)$, do any two inclusion-maximal $R$-cliques $C,D\\subseteq Q$ satisfy $|C|=|D|$?",
+          "title": "Kauffman–Mukherjee–Vojtěchovský Problem 5.22 on equal sizes of maximal R-cliques",
+          "value": "The question asks whether transitivity of the right multiplication group on the carrier forces all inclusion-maximal subsets with pairwise commuting right translations to have a common size."
+        },
+        "zh": {
+          "statement": "在任意有限连通 rack $(Q,*)$ 中，按包含关系极大的任意两个 $R$-团 $C,D\\subseteq Q$ 是否都满足 $|C|=|D|$？",
+          "title": "Kauffman–Mukherjee–Vojtěchovský 问题 5.22：极大 R-团是否等势",
+          "value": "该问题考察右乘群在底集上的传递性，能否迫使所有由右平移两两交换的元素构成的极大子集具有相同的基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis H. Kauffman",
+          "Sujoy Mukherjee",
+          "Petr Vojtěchovský"
+        ],
+        "locator": "arXiv:2504.09368v1, §5.5, printed p. 21, Problem 5.22. The rack convention is on p. 13, connectedness on p. 17, and R-cliques and maximality on pp. 17–19.",
+        "path": "README.md",
+        "prior_credit": "The three paper authors pose Problem 5.22 in arXiv:2504.09368v1. The TrureTuring project gives a Lean refutation for the full question in D5.S0.Certificates.KauffmanMukherjeeVojtechovskyRCliqueRefutations.result22 at commit 837f9c718ae0607cf45876459311ba4677717d22, using a connected conjugation rack on 105 elements with inclusion-maximal R-cliques of sizes 7 and 9.",
+        "revision": "1d4154e7b5a8615f14dab22e229015178144c939",
+        "sha256": "a29e6c6ec216b928dfd7dc0b29a72b4e0b55ed8886245cb2374cc14cbaebd779"
+      },
+      "state": "preparing",
+      "target_digest": "574db8fdce083205b0f4b2df20365b64c070736b410b2005d80c65bea396277f"
+    }
+  }
 }
